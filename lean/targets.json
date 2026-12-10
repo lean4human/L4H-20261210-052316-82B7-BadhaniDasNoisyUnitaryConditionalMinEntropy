@@ -24,6 +24,30 @@
           "value": "这一等式将遍历侧信道的优化化为单个 Choi 态的密度矩阵优化，并扣除输入维数的对数修正。"
         }
       },
+      "review": {
+        "boundary_cases": "At p = 0 the channel is unitary. At p = 1 it is the replacer. At d = 1 the log correction vanishes. A singular comparison matrix may give infinite divergence.",
+        "correspondence": {
+          "conclusion": "The ordinary conditional channel min-entropy equals the optimized conditional min-entropy of the normalized Choi state minus the base-two logarithm of d.",
+          "correspondence": "The matrix-unit indices group reference and output by party. The optimization domains are all CPTP qubit maps and all trace-one positive operators on the reference-output B space respectively.",
+          "definitions": "The noisy map is a mixture of a maximally mixed replacer and unitary conjugation. Sections II.A–II.C provide the Choi and divergence definitions. Equation (67) gives the channel infimum.",
+          "hypotheses": "The target uses positive d, paired A spaces of dimension d, qubit input and output B, an arbitrary joint unitary, and a noise weight p in the closed real interval [0,1].",
+          "reviewer": "site-review-y1v2C9gsjsIjTBe7euXSC6y_sM1Fa2G9gelNnDo-yPU",
+          "scope": "The open-question registration covers the white-noise extension of Proposition 10 with qubit conditioning. The source proves the noiseless result and provides numerical examples for three noisy two-qubit channels.",
+          "source_statement": "The final paragraph of § VI.A, p. 31 in arXiv:2604.01217v2 asks whether Proposition 10 extends to all unitaries after adding white noise. Equation (166) fixes the equality and its scope."
+        },
+        "dependencies": "The frozen target imports Mathlib for matrix order, complete positivity, Kronecker products, unitary groups, Real.logb and EReal. The solution separately pins TrureTuring.",
+        "domains": "The complex matrix indices are Fin d and Fin 2. The two infima range over CPTP qubit side maps and density states on Fin 2 × Fin 2.",
+        "evidence": {
+          "audit_sha256": "64bac5c33c4100a20d74d90d824f11a170f69e142de69e0a4bc5970b06fdaa5b",
+          "owner_pull_request": 1,
+          "proposal_sha256": "aafd09e5f1c31692a7366544a3af8817e5cf417c32db208ec47a5ff44551a782"
+        },
+        "nonvacuity": "The identity unitary, the maximally mixed density, and the depolarizing side channel provide admissible choices. Positive numerator traces bound feasible costs away from zero.",
+        "preparer": "site-publication-ec8549b55480449cad0db8c51472659d43fe80c1",
+        "reviewer": "site-review-y1v2C9gsjsIjTBe7euXSC6y_sM1Fa2G9gelNnDo-yPU",
+        "source_sha256": "beef5b99e5731a44f8f0e115102b4bd6da12c319d7ac232082629084019162da",
+        "target_digest": "9c2f9cea7b4e6375c1bc71b515c8eaf3292af390949f730d4ba7d0844eb5701c"
+      },
       "source": {
         "authors": [
           "Himanshu Badhani",
@@ -35,7 +59,7 @@
         "revision": "ec8549b55480449cad0db8c51472659d43fe80c1",
         "sha256": "beef5b99e5731a44f8f0e115102b4bd6da12c319d7ac232082629084019162da"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "9c2f9cea7b4e6375c1bc71b515c8eaf3292af390949f730d4ba7d0844eb5701c"
     }
   }
