@@ -1,0 +1,109 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "The case d = 1 is in scope and has zero logarithmic correction. Both endpoints of the noise interval are included.",
+      "clause": "dimensions-and-quantifiers",
+      "conclusion": "The saturation equality is asserted for each admissible dimension, unitary matrix, and weight.",
+      "definitions": "The unitary input and output dimensions identify the two A spaces up to choice of coordinates, and both B spaces are qubits.",
+      "dependencies": "Finite product indices represent the joint tensor space and Mathlib supplies the matrix unitary group.",
+      "hypotheses": "The inequalities 1 ≤ d, 0 ≤ p, and p ≤ 1 enforce exactly the positive dimension and closed interval.",
+      "nonvacuity": "For every positive d the identity is an admissible unitary and the noise interval contains both endpoints.",
+      "quantifiers": "Every positive natural d, every unitary on Fin d × Fin 2, and every real p in [0,1] are universally quantified.",
+      "scope_and_credit": "The last paragraph of § VI.A extends the original authors’ Proposition 10 while retaining its qubit conditioning hypothesis.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At p = 0 the mixture gives conjugation by U. At p = 1 it gives the maximally mixed replacer for every U.",
+      "clause": "white-noise-channel",
+      "conclusion": "Both entropies concern this exact convex combination of the maximally mixed replacer and unitary conjugation.",
+      "definitions": "The replacer multiplies the joint identity divided by 2d by the input trace. The unitary branch uses the adjoint.",
+      "dependencies": "Matrix trace, the inverse of d × 2, scalar action, multiplication, and matrix star implement the expression.",
+      "hypotheses": "Positive d gives a nonzero normalization. The admissible real coefficients are nonnegative and sum to one.",
+      "nonvacuity": "The normalized identity has trace one. The replacer and unitary conjugation are completely positive and trace-preserving.",
+      "quantifiers": "The mixture acts on every complex input operator Z for each unitary and real weight in the external quantifiers.",
+      "scope_and_credit": "The source gives the mixture explicitly at the end of § VI.A, with the replacer convention defined in § II.A.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The matrix-unit formula applies at d = 1 and at p = 0, where the Choi operator has rank one.",
+      "clause": "choi-operator",
+      "conclusion": "The reference coordinates select the matrix unit and the output coordinates select the entry of its image.",
+      "definitions": "Expanding the unnormalized projector onto the entangled ket yields the matrix-unit formula for the Choi operator.",
+      "dependencies": "The construction uses Matrix.single and the product indices of badhaniDasAB and badhaniDasChoiIndex.",
+      "hypotheses": "The reference is a copy of the input, and the noisy channel acts linearly on finite complex matrices.",
+      "nonvacuity": "The input has 2d basis vectors and the unnormalized Choi operator of the channel has trace 2d.",
+      "quantifiers": "All matrix units of the input are included, with reference indices corresponding to the input basis labels.",
+      "scope_and_credit": "The Choi operator convention comes from § II.A, and § IV makes the grouping by party explicit.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The normalization factor is 1/2 at d = 1 and remains valid for both endpoint channels.",
+      "clause": "choi-state-and-factor-order",
+      "conclusion": "The normalized Choi state is the argument of the right-hand entropy with the reference-output B pair as conditioning system.",
+      "definitions": "The normalized Choi state is the unnormalized operator divided by 2d and ordered as (R_A,A) then (R_B,B).",
+      "dependencies": "The cast inverse in badhaniDasChoiState and the product in badhaniDasChoiIndex encode the normalization and order.",
+      "hypotheses": "Both input dimensions are positive. Complete positivity and trace preservation make the normalized Choi operator a density state.",
+      "nonvacuity": "Trace preservation gives unnormalized Choi trace 2d, so division by 2d produces a positive matrix of trace one.",
+      "quantifiers": "The normalization and party grouping apply to every noisy channel in the proposition’s quantifiers.",
+      "scope_and_credit": "Section II.A and Proposition 1 fix the normalization used by the original authors in Proposition 10.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The trace inequalities give feasible lower bounds 1/d² for the state cost and 1/d for the channel cost. Singular comparators may give infinity.",
+      "clause": "max-relative-entropy",
+      "conclusion": "The divergence enters each optimized entropy with the numerator and comparator scaling of its respective domain.",
+      "definitions": "The divergence is the base-two log of the infimum of feasible costs, with positive infinity when feasibility fails.",
+      "dependencies": "MatrixOrder supplies the PSD order. Real.logb and EReal give the logarithm on positive costs and top for infeasibility.",
+      "hypotheses": "The numerator traces are 1 and 2d. The respective comparison traces are d² and 2d².",
+      "nonvacuity": "The maximally mixed density and the depolarizing side channel give positive definite comparators and some finite costs.",
+      "quantifiers": "The feasible costs are all real t ≥ 0 satisfying the positive semidefinite domination inequality for the given pair.",
+      "scope_and_credit": "Equation (24) and the local base-two convention justify the formula on this positive-trace target domain.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Rank-deficient comparators can give infinite divergence, and the definition also covers both endpoints of the noise interval.",
+      "clause": "channel-conditional-min-entropy",
+      "conclusion": "The left-hand entropy is the negative infimum with unnormalized noisy-channel Choi operator in the numerator.",
+      "definitions": "The comparator is the identity on R_A A tensored with the unnormalized Choi matrix of the side channel.",
+      "dependencies": "BadhaniDasQubitChannel and badhaniDasQubitChoi give the domain and comparator for the infimum in Eq. (67).",
+      "hypotheses": "Complete positivity is supplied by the carrier and trace preservation is enforced on every input operator.",
+      "nonvacuity": "The completely depolarizing qubit channel is an admissible side map and its Choi operator is positive definite.",
+      "quantifiers": "Every completely positive trace-preserving side map from the input qubit B′ to the output qubit B is included.",
+      "scope_and_credit": "Equation (67) gives the ordinary unsmoothed channel min-entropy that occurs in the authors’ Proposition 10.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Singular comparison densities are allowed, and the same definition applies to the pure Choi state at p = 0.",
+      "clause": "optimized-state-conditional-min-entropy",
+      "conclusion": "The right-hand entropy is the negative infimum of the divergence with the normalized noisy Choi state as numerator.",
+      "definitions": "The comparator is the identity on the reference-output A system tensored with the variable conditioning density.",
+      "dependencies": "The density carrier and its underlying matrix are BadhaniDasChoiDensity and the matrix of its val projection.",
+      "hypotheses": "The density subtype imposes positivity and trace one, and its candidate state may vary independently of the Choi marginal.",
+      "nonvacuity": "The maximally mixed state of the four-dimensional B factor supplies an admissible full-rank comparison density.",
+      "quantifiers": "The infimum ranges over all positive trace-one matrices on the four-dimensional reference-output B system.",
+      "scope_and_credit": "Equations (28) and (167) specify the optimized state entropy that appears in the authors’ upper bound.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The noiseless endpoint has Eq. (166), the replacer endpoint is included, and d = 1 gives zero correction.",
+      "clause": "upper-bound-equality",
+      "conclusion": "Equality saturates the upper inequality of Eq. (71) and subtracts the base-two logarithm of the non-conditioning input dimension.",
+      "definitions": "The left side uses the ordinary channel min-entropy and the right side uses the optimized normalized Choi-state entropy.",
+      "dependencies": "The frozen proposition uses EReal subtraction of the coerced Real.logb 2 d on the right-hand side.",
+      "hypotheses": "The comparison is for qubit conditioning and the white-noise mixture, with arbitrary bipartite unitary on the stated space.",
+      "nonvacuity": "Each optimization has a full-rank comparator giving a finite cost, and positive trace bounds keep costs away from zero.",
+      "quantifiers": "The equality is asserted for each d, U, and p satisfying the full dimension, unitary, and interval quantifiers.",
+      "scope_and_credit": "Badhani and Das proved the noiseless case and gave noisy numerical examples. The pinned TrureTuring declaration gives the full equality.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "aafd09e5f1c31692a7366544a3af8817e5cf417c32db208ec47a5ff44551a782",
+  "repository": "lean4human/L4H-20261210-052316-82B7-BadhaniDasNoisyUnitaryConditionalMinEntropy",
+  "reviewer_operation": "site-review-y1v2C9gsjsIjTBe7euXSC6y_sM1Fa2G9gelNnDo-yPU",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The end of § VI.A carries forward the arbitrary unitary and qubit conditioning of Proposition 10, supplies the closed white-noise interval, and repeats Eq. (166) for the resulting channel. The eight clauses cover the full domain, white-noise mixture, Choi operator and state, divergence, both infima and the upper-bound equality. Equation (71) fixes the upper-bound direction. Sections II.A–II.C and § IV give the definitions. Figure 2 illustrates CNOT, SWAP and the identity, and § VII records separate research directions. The mathematical section of the frozen English manuscript and the two decoded locales agree in their formulas and quantifiers.",
+  "source_digest": "beef5b99e5731a44f8f0e115102b4bd6da12c319d7ac232082629084019162da",
+  "target_id": "proposition"
+}

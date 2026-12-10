@@ -1,0 +1,118 @@
+{
+  "clauses": [
+    {
+      "excerpt": "Let $d\\ge 1$ be an integer, with $A'=A=\\mathbb{C}^d$ and $B'=B=\\mathbb{C}^2$. For a unitary $U$ on $A\\otimes B$ and a real $p\\in[0,1]$, define the channel obtained by adding white noise.",
+      "id": "dimensions-and-quantifiers",
+      "lean_fragment": "def wishpool_target_prop : Prop :=\n  ∀ (d : ℕ), 1 ≤ d → ∀ (U : Matrix.unitaryGroup (Fin d × Fin 2) ℂ) (p : ℝ),\n    0 ≤ p → p ≤ 1 →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "$$\n\\mathcal N_p(Z)=p\\,\\operatorname{tr}(Z)\\frac{I_{AB}}{2d}+(1-p)\\,UZU^\\dagger.\n$$",
+      "id": "white-noise-channel",
+      "lean_fragment": "noncomputable def badhaniDasNoisyUnitary {d : ℕ}\n    (U : Matrix.unitaryGroup (Fin d × Fin 2) ℂ) (p : ℝ) (Z : BadhaniDasAB d) :\n    BadhaniDasAB d :=\n  p • (Z.trace • (((d * 2 : ℕ) : ℂ)⁻¹ • (1 : BadhaniDasAB d))) +\n    (1 - p) • ((U : BadhaniDasAB d) * Z * star (U : BadhaniDasAB d))",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Use the unnormalized Choi operator of $\\mathcal M$, where $R$ is a copy of the input space and the sum is over an orthonormal input basis.\n$$\n\\Gamma^{\\mathcal M}=(\\operatorname{id}_R\\otimes\\mathcal M)(|\\Omega\\rangle\\langle\\Omega|),\\qquad |\\Omega\\rangle=\\sum_i |i\\rangle_R\\otimes |i\\rangle_{\\mathrm{in}}.\n$$",
+      "id": "choi-operator",
+      "lean_fragment": "abbrev BadhaniDasChoiIndex (d : ℕ) := (Fin d × Fin d) × (Fin 2 × Fin 2)\n\nnoncomputable def badhaniDasChoi {d : ℕ} (N : BadhaniDasAB d → BadhaniDasAB d) :\n    Matrix (BadhaniDasChoiIndex d) (BadhaniDasChoiIndex d) ℂ :=\n  fun x y =>\n    N (Matrix.single (x.1.1, x.2.1) (y.1.1, y.2.1) (1 : ℂ))\n      (x.1.2, x.2.2) (y.1.2, y.2.2)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Thus $\\Phi^{\\mathcal N_p}=\\Gamma^{\\mathcal N_p}/(2d)$. Order the factors as $(R_A,A),(R_B,B)$. In the positive semidefinite order use",
+      "id": "choi-state-and-factor-order",
+      "lean_fragment": "abbrev BadhaniDasChoiIndex (d : ℕ) := (Fin d × Fin d) × (Fin 2 × Fin 2)\n\nnoncomputable def badhaniDasChoi {d : ℕ} (N : BadhaniDasAB d → BadhaniDasAB d) :\n    Matrix (BadhaniDasChoiIndex d) (BadhaniDasChoiIndex d) ℂ :=\n  fun x y =>\n    N (Matrix.single (x.1.1, x.2.1) (y.1.1, y.2.1) (1 : ℂ))\n      (x.1.2, x.2.2) (y.1.2, y.2.2)\n\nnoncomputable def badhaniDasChoiState {d : ℕ} (N : BadhaniDasAB d → BadhaniDasAB d) :\n    Matrix (BadhaniDasChoiIndex d) (BadhaniDasChoiIndex d) ℂ :=\n  ((d * 2 : ℕ) : ℝ)⁻¹ • badhaniDasChoi N",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Thus $\\Phi^{\\mathcal N_p}=\\Gamma^{\\mathcal N_p}/(2d)$. Order the factors as $(R_A,A),(R_B,B)$. In the positive semidefinite order use\n$$\nD_{\\max}(\\rho\\Vert\\sigma)=\\log_2\\inf\\{t\\ge0:\\rho\\le t\\sigma\\},\n$$\nwith value $+\\infty$ when there is no feasible $t$.",
+      "id": "max-relative-entropy",
+      "lean_fragment": "open scoped Classical in\nnoncomputable def badhaniDasDmax {n : Type*} [Fintype n] [DecidableEq n]\n    (ρ σ : Matrix n n ℂ) : EReal :=\n  if ∃ t : ℝ, 0 ≤ t ∧ ρ ≤ t • σ then\n    ((Real.logb 2 (sInf {t : ℝ | 0 ≤ t ∧ ρ ≤ t • σ}) : ℝ) : EReal)\n  else ⊤",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The channel entropy in equation (67) optimizes over completely positive, trace-preserving maps from $B'$ to $B$. It uses the unnormalized Choi operators of both channels.\n$$\nS_\\infty[A\\mid B]_{\\mathcal N_p}=-\\inf_{\\mathcal Q\\in\\operatorname{Ch}(B',B)}D_{\\max}\\bigl(\\Gamma^{\\mathcal N_p}\\Vert I_{R_AA}\\otimes\\Gamma^{\\mathcal Q}\\bigr).\n$$",
+      "id": "channel-conditional-min-entropy",
+      "lean_fragment": "noncomputable def badhaniDasQubitChoi (Q : BadhaniDasQubitCPMap) :\n    Matrix (Fin 2 × Fin 2) (Fin 2 × Fin 2) ℂ :=\n  fun x y =>\n    CStarMatrix.ofMatrix.symm\n      (Q (CStarMatrix.ofMatrix (Matrix.single x.1 y.1 (1 : ℂ)))) x.2 y.2\n\nnoncomputable def badhaniDasChannelMinEntropy {d : ℕ}\n    (N : BadhaniDasAB d → BadhaniDasAB d) : EReal :=\n  -⨅ Q : BadhaniDasQubitChannel,\n    badhaniDasDmax (badhaniDasChoi N)\n      ((1 : Matrix (Fin d × Fin d) (Fin d × Fin d) ℂ) ⊗ₖ badhaniDasQubitChoi Q.val)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The state entropy optimizes over all positive semidefinite trace-one matrices on $R_B\\otimes B$.\n$$\nS_\\infty(R_AA\\mid R_BB)_{\\Phi^{\\mathcal N_p}}=-\\inf_{\\sigma\\in\\operatorname{St}(R_BB)}D_{\\max}\\bigl(\\Phi^{\\mathcal N_p}\\Vert I_{R_AA}\\otimes\\sigma\\bigr).\n$$",
+      "id": "optimized-state-conditional-min-entropy",
+      "lean_fragment": "noncomputable def badhaniDasStateMinEntropy {X Y : Type*}\n    [Fintype X] [DecidableEq X] [Fintype Y] [DecidableEq Y]\n    (ρ : Matrix (X × Y) (X × Y) ℂ) : EReal :=\n  -⨅ σ : BadhaniDasChoiDensity Y,\n    badhaniDasDmax ρ ((1 : Matrix X X ℂ) ⊗ₖ CStarMatrix.ofMatrix.symm σ.val)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Let $\\Phi^{\\mathcal N_p}$ be its normalized Choi state, with reference systems $R_A\\simeq A'$ and $R_B\\simeq B'$. Does the conditional channel min-entropy attain the Choi-state upper bound for every such $d$, $U$, and $p$?\n$$\nS_\\infty[A\\mid B]_{\\mathcal N_p}=S_\\infty(R_AA\\mid R_BB)_{\\Phi^{\\mathcal N_p}}-\\log_2 d.\n$$",
+      "id": "upper-bound-equality",
+      "lean_fragment": "def wishpool_target_prop : Prop :=\n  ∀ (d : ℕ), 1 ≤ d → ∀ (U : Matrix.unitaryGroup (Fin d × Fin 2) ℂ) (p : ℝ),\n    0 ≤ p → p ≤ 1 →\n      badhaniDasChannelMinEntropy (badhaniDasNoisyUnitary U p) =\n        badhaniDasStateMinEntropy (badhaniDasChoiState (badhaniDasNoisyUnitary U p)) -\n          ((Real.logb 2 d : ℝ) : EReal)",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-ec8549b55480449cad0db8c51472659d43fe80c1",
+  "reading": {
+    "en": {
+      "contribution": "The Lean target formalizes saturation for every positive dimension of the non-conditioning system, every bipartite unitary with qubit conditioning, and every weight in the closed interval.",
+      "credit": "Himanshu Badhani and Siddhartha Das proved the noiseless case and proposed the noisy extension. The pinned TrureTuring result proves the extension with qubit conditioning.",
+      "motivation": "The normalized Choi state gives an upper bound on conditional channel min-entropy. Saturation evaluates the white-noise mixture through state optimization.",
+      "statement": "Let $d\\ge 1$ be an integer, with $A'=A=\\mathbb{C}^d$ and $B'=B=\\mathbb{C}^2$. For a unitary $U$ on $A\\otimes B$ and a real $p\\in[0,1]$, define the channel obtained by adding white noise.\n$$\n\\mathcal N_p(Z)=p\\,\\operatorname{tr}(Z)\\frac{I_{AB}}{2d}+(1-p)\\,UZU^\\dagger.\n$$\n\nLet $\\Phi^{\\mathcal N_p}$ be its normalized Choi state, with reference systems $R_A\\simeq A'$ and $R_B\\simeq B'$. Does the conditional channel min-entropy attain the Choi-state upper bound for every such $d$, $U$, and $p$?\n$$\nS_\\infty[A\\mid B]_{\\mathcal N_p}=S_\\infty(R_AA\\mid R_BB)_{\\Phi^{\\mathcal N_p}}-\\log_2 d.\n$$",
+      "title": "Badhani–Das conjecture on conditional min-entropy of noisy unitaries with qubit conditioning"
+    },
+    "zh": {
+      "contribution": "Lean 目标将上界取等形式化，覆盖任意正的非条件系统维数、量子比特条件系统上的任意双体酉算子及整个闭噪声区间。",
+      "credit": "Himanshu Badhani 和 Siddhartha Das 证明无噪声情形并提出白噪声推广。TrureTuring 的固定 result 声明证明量子比特条件系统下的完整推广。",
+      "motivation": "归一化 Choi 态给出信道条件最小熵的上界。上界取等时，白噪声混合信道的条件最小熵可由态优化求得。",
+      "statement": "设 $d\\ge 1$ 为整数，且 $A'=A=\\mathbb{C}^d$、$B'=B=\\mathbb{C}^2$。对 $A\\otimes B$ 上的任意酉算子 $U$ 和实数 $p\\in[0,1]$，定义加白噪声后的信道。\n$$\n\\mathcal N_p(Z)=p\\,\\operatorname{tr}(Z)\\frac{I_{AB}}{2d}+(1-p)\\,UZU^\\dagger.\n$$\n\n记 $\\Phi^{\\mathcal N_p}$ 为其归一化 Choi 态，参考系统为 $R_A\\simeq A'$ 和 $R_B\\simeq B'$。对每个这样的 $d$、$U$ 和 $p$，条件信道最小熵是否达到 Choi 态给出的上界？\n$$\nS_\\infty[A\\mid B]_{\\mathcal N_p}=S_\\infty(R_AA\\mid R_BB)_{\\Phi^{\\mathcal N_p}}-\\log_2 d.\n$$",
+      "title": "Badhani–Das 关于量子比特条件系统下含白噪声酉信道条件最小熵的猜想"
+    }
+  },
+  "repository": "lean4human/L4H-20261210-052316-82B7-BadhaniDasNoisyUnitaryConditionalMinEntropy",
+  "review_scope": {
+    "boundary_cases": "At p = 0 the channel is unitary. At p = 1 it is the replacer. At d = 1 the log correction vanishes. A singular comparison matrix may give infinite divergence.",
+    "correspondence": {
+      "conclusion": "The ordinary conditional channel min-entropy equals the optimized conditional min-entropy of the normalized Choi state minus the base-two logarithm of d.",
+      "correspondence": "The matrix-unit indices group reference and output by party. The optimization domains are all CPTP qubit maps and all trace-one positive operators on the reference-output B space respectively.",
+      "definitions": "The noisy map is a mixture of a maximally mixed replacer and unitary conjugation. Sections II.A–II.C provide the Choi and divergence definitions. Equation (67) gives the channel infimum.",
+      "hypotheses": "The target uses positive d, paired A spaces of dimension d, qubit input and output B, an arbitrary joint unitary, and a noise weight p in the closed real interval [0,1].",
+      "reviewer": "site-review-y1v2C9gsjsIjTBe7euXSC6y_sM1Fa2G9gelNnDo-yPU",
+      "scope": "The open-question registration covers the white-noise extension of Proposition 10 with qubit conditioning. The source proves the noiseless result and provides numerical examples for three noisy two-qubit channels.",
+      "source_statement": "The final paragraph of § VI.A, p. 31 in arXiv:2604.01217v2 asks whether Proposition 10 extends to all unitaries after adding white noise. Equation (166) fixes the equality and its scope."
+    },
+    "dependencies": "The frozen target imports Mathlib for matrix order, complete positivity, Kronecker products, unitary groups, Real.logb and EReal. The solution separately pins TrureTuring.",
+    "domains": "The complex matrix indices are Fin d and Fin 2. The two infima range over CPTP qubit side maps and density states on Fin 2 × Fin 2.",
+    "nonvacuity": "The identity unitary, the maximally mixed density, and the depolarizing side channel provide admissible choices. Positive numerator traces bound feasible costs away from zero.",
+    "preparer": "site-publication-ec8549b55480449cad0db8c51472659d43fe80c1",
+    "reviewer": "site-review-y1v2C9gsjsIjTBe7euXSC6y_sM1Fa2G9gelNnDo-yPU",
+    "source_sha256": "beef5b99e5731a44f8f0e115102b4bd6da12c319d7ac232082629084019162da",
+    "target_digest": "9c2f9cea7b4e6375c1bc71b515c8eaf3292af390949f730d4ba7d0844eb5701c"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Himanshu Badhani",
+      "Siddhartha Das"
+    ],
+    "locator": "arXiv:2604.01217v2, § VI.A, p. 31, the final paragraph after Proposition 10 and its proof. The conjecture extends (166) to the white-noise mixture defined there.",
+    "path": "README.md",
+    "prior_credit": "Badhani and Das prove the noiseless case in Proposition 10 and give numerical noisy examples in Figure 2. TrureTuring proves the full white-noise extension with qubit conditioning in D5.S3.Quantum.Information.BadhaniDasNoisyUnitary.result at revision 60e05b8f00446405fcf3d4251896a4c004852ef7.",
+    "revision": "ec8549b55480449cad0db8c51472659d43fe80c1",
+    "sha256": "beef5b99e5731a44f8f0e115102b4bd6da12c319d7ac232082629084019162da"
+  },
+  "source_digest": "beef5b99e5731a44f8f0e115102b4bd6da12c319d7ac232082629084019162da",
+  "sources": {
+    "README.md": {
+      "sha256": "beef5b99e5731a44f8f0e115102b4bd6da12c319d7ac232082629084019162da"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\nopen scoped ComplexOrder MatrixOrder Kronecker BigOperators Matrix\n\n-- Choi indices are grouped as (reference A, output A) and (reference B, output B).\nabbrev BadhaniDasChoiDensity (Y : Type*) [Fintype Y] [DecidableEq Y] :=\n  { σ : CStarMatrix Y Y ℂ //\n    0 ≤ σ ∧ Matrix.trace (CStarMatrix.ofMatrix.symm σ) = 1 }\n\nabbrev BadhaniDasQubitAlgebra := CStarMatrix (Fin 2) (Fin 2) ℂ\n\nabbrev BadhaniDasQubitCPMap :=\n  CompletelyPositiveMap BadhaniDasQubitAlgebra BadhaniDasQubitAlgebra\n\nabbrev BadhaniDasQubitChannel :=\n  { Q : BadhaniDasQubitCPMap // ∀ Z : BadhaniDasQubitAlgebra,\n    Matrix.trace (CStarMatrix.ofMatrix.symm (Q Z)) =\n      Matrix.trace (CStarMatrix.ofMatrix.symm Z) }\n\nopen scoped Classical in\nnoncomputable def badhaniDasDmax {n : Type*} [Fintype n] [DecidableEq n]\n    (ρ σ : Matrix n n ℂ) : EReal :=\n  if ∃ t : ℝ, 0 ≤ t ∧ ρ ≤ t • σ then\n    ((Real.logb 2 (sInf {t : ℝ | 0 ≤ t ∧ ρ ≤ t • σ}) : ℝ) : EReal)\n  else ⊤\n\nnoncomputable def badhaniDasStateMinEntropy {X Y : Type*}\n    [Fintype X] [DecidableEq X] [Fintype Y] [DecidableEq Y]\n    (ρ : Matrix (X × Y) (X × Y) ℂ) : EReal :=\n  -⨅ σ : BadhaniDasChoiDensity Y,\n    badhaniDasDmax ρ ((1 : Matrix X X ℂ) ⊗ₖ CStarMatrix.ofMatrix.symm σ.val)\n\nabbrev BadhaniDasAB (d : ℕ) := Matrix (Fin d × Fin 2) (Fin d × Fin 2) ℂ\n\nabbrev BadhaniDasChoiIndex (d : ℕ) := (Fin d × Fin d) × (Fin 2 × Fin 2)\n\nnoncomputable def badhaniDasChoi {d : ℕ} (N : BadhaniDasAB d → BadhaniDasAB d) :\n    Matrix (BadhaniDasChoiIndex d) (BadhaniDasChoiIndex d) ℂ :=\n  fun x y =>\n    N (Matrix.single (x.1.1, x.2.1) (y.1.1, y.2.1) (1 : ℂ))\n      (x.1.2, x.2.2) (y.1.2, y.2.2)\n\nnoncomputable def badhaniDasChoiState {d : ℕ} (N : BadhaniDasAB d → BadhaniDasAB d) :\n    Matrix (BadhaniDasChoiIndex d) (BadhaniDasChoiIndex d) ℂ :=\n  ((d * 2 : ℕ) : ℝ)⁻¹ • badhaniDasChoi N\n\nnoncomputable def badhaniDasQubitChoi (Q : BadhaniDasQubitCPMap) :\n    Matrix (Fin 2 × Fin 2) (Fin 2 × Fin 2) ℂ :=\n  fun x y =>\n    CStarMatrix.ofMatrix.symm\n      (Q (CStarMatrix.ofMatrix (Matrix.single x.1 y.1 (1 : ℂ)))) x.2 y.2\n\nnoncomputable def badhaniDasChannelMinEntropy {d : ℕ}\n    (N : BadhaniDasAB d → BadhaniDasAB d) : EReal :=\n  -⨅ Q : BadhaniDasQubitChannel,\n    badhaniDasDmax (badhaniDasChoi N)\n      ((1 : Matrix (Fin d × Fin d) (Fin d × Fin d) ℂ) ⊗ₖ badhaniDasQubitChoi Q.val)\n\nnoncomputable def badhaniDasNoisyUnitary {d : ℕ}\n    (U : Matrix.unitaryGroup (Fin d × Fin 2) ℂ) (p : ℝ) (Z : BadhaniDasAB d) :\n    BadhaniDasAB d :=\n  p • (Z.trace • (((d * 2 : ℕ) : ℂ)⁻¹ • (1 : BadhaniDasAB d))) +\n    (1 - p) • ((U : BadhaniDasAB d) * Z * star (U : BadhaniDasAB d))\n\ndef wishpool_target_prop : Prop :=\n  ∀ (d : ℕ), 1 ≤ d → ∀ (U : Matrix.unitaryGroup (Fin d × Fin 2) ℂ) (p : ℝ),\n    0 ≤ p → p ≤ 1 →\n      badhaniDasChannelMinEntropy (badhaniDasNoisyUnitary U p) =\n        badhaniDasStateMinEntropy (badhaniDasChoiState (badhaniDasNoisyUnitary U p)) -\n          ((Real.logb 2 d : ℝ) : EReal)\n",
+    "state": "preparing",
+    "target_digest": "9c2f9cea7b4e6375c1bc71b515c8eaf3292af390949f730d4ba7d0844eb5701c"
+  },
+  "target_id": "proposition"
+}
