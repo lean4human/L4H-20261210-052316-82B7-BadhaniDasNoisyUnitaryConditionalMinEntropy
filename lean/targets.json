@@ -9,5 +9,34 @@
   "harness_revision": "d1b183641e0034958572fd9d11ea0f424bd7d938",
   "repository": "lean4human/L4H-20261210-052316-82B7-BadhaniDasNoisyUnitaryConditionalMinEntropy",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "Let $d\\ge 1$ be an integer, with $A'=A=\\mathbb{C}^d$ and $B'=B=\\mathbb{C}^2$. For a unitary $U$ on $A\\otimes B$ and a real $p\\in[0,1]$, define the channel obtained by adding white noise.\n$$\n\\mathcal N_p(Z)=p\\,\\operatorname{tr}(Z)\\frac{I_{AB}}{2d}+(1-p)\\,UZU^\\dagger.\n$$\n\nLet $\\Phi^{\\mathcal N_p}$ be its normalized Choi state, with reference systems $R_A\\simeq A'$ and $R_B\\simeq B'$. Does the conditional channel min-entropy attain the Choi-state upper bound for every such $d$, $U$, and $p$?\n$$\nS_\\infty[A\\mid B]_{\\mathcal N_p}=S_\\infty(R_AA\\mid R_BB)_{\\Phi^{\\mathcal N_p}}-\\log_2 d.\n$$",
+          "title": "Badhani–Das conjecture on conditional min-entropy of noisy unitaries with qubit conditioning",
+          "value": "The equality would evaluate the optimization over side channels using an optimization over density matrices of a single Choi state, with a correction for the input dimension."
+        },
+        "zh": {
+          "statement": "设 $d\\ge 1$ 为整数，且 $A'=A=\\mathbb{C}^d$、$B'=B=\\mathbb{C}^2$。对 $A\\otimes B$ 上的任意酉算子 $U$ 和实数 $p\\in[0,1]$，定义加白噪声后的信道。\n$$\n\\mathcal N_p(Z)=p\\,\\operatorname{tr}(Z)\\frac{I_{AB}}{2d}+(1-p)\\,UZU^\\dagger.\n$$\n\n记 $\\Phi^{\\mathcal N_p}$ 为其归一化 Choi 态，参考系统为 $R_A\\simeq A'$ 和 $R_B\\simeq B'$。对每个这样的 $d$、$U$ 和 $p$，条件信道最小熵是否达到 Choi 态给出的上界？\n$$\nS_\\infty[A\\mid B]_{\\mathcal N_p}=S_\\infty(R_AA\\mid R_BB)_{\\Phi^{\\mathcal N_p}}-\\log_2 d.\n$$",
+          "title": "Badhani–Das 关于量子比特条件系统下含白噪声酉信道条件最小熵的猜想",
+          "value": "这一等式将遍历侧信道的优化化为单个 Choi 态的密度矩阵优化，并扣除输入维数的对数修正。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Himanshu Badhani",
+          "Siddhartha Das"
+        ],
+        "locator": "arXiv:2604.01217v2, § VI.A, p. 31, the final paragraph after Proposition 10 and its proof. The conjecture extends (166) to the white-noise mixture defined there.",
+        "path": "README.md",
+        "prior_credit": "Badhani and Das prove the noiseless case in Proposition 10 and give numerical noisy examples in Figure 2. TrureTuring proves the full white-noise extension with qubit conditioning in D5.S3.Quantum.Information.BadhaniDasNoisyUnitary.result at revision 60e05b8f00446405fcf3d4251896a4c004852ef7.",
+        "revision": "ec8549b55480449cad0db8c51472659d43fe80c1",
+        "sha256": "beef5b99e5731a44f8f0e115102b4bd6da12c319d7ac232082629084019162da"
+      },
+      "state": "preparing",
+      "target_digest": "9c2f9cea7b4e6375c1bc71b515c8eaf3292af390949f730d4ba7d0844eb5701c"
+    }
+  }
 }
