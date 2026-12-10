@@ -1,0 +1,38 @@
+-- trureturing-ref: 60e05b8f00446405fcf3d4251896a4c004852ef7
+import Target
+import D5.S3.Quantum.Information.BadhaniDasNoisyUnitary
+
+open D5.S3.Quantum.Foundation.FiniteStateChannel (DensityState QuantumChannel)
+
+private theorem badhaniDas_iInf_density {Y : Type*} [Fintype Y] [DecidableEq Y]
+    (f : CStarMatrix Y Y ℂ → EReal) :
+    (⨅ σ : BadhaniDasChoiDensity Y, f σ.val) = ⨅ σ : DensityState Y, f σ.val := by
+  apply le_antisymm
+  · apply le_iInf
+    rintro ⟨σ, hpos, htrace⟩
+    exact iInf_le (fun ρ : BadhaniDasChoiDensity Y => f ρ.val) ⟨σ, hpos, htrace⟩
+  · apply le_iInf
+    rintro ⟨σ, hpos, htrace⟩
+    exact iInf_le (fun ρ : DensityState Y => f ρ.val) ⟨σ, hpos, htrace⟩
+
+private theorem badhaniDas_iInf_channel (f : BadhaniDasQubitCPMap → EReal) :
+    (⨅ Q : BadhaniDasQubitChannel, f Q.val) =
+      ⨅ Q : QuantumChannel (Fin 2) (Fin 2), f Q.toCompletelyPositiveMap := by
+  apply le_antisymm
+  · apply le_iInf
+    intro Q
+    exact iInf_le (fun P : BadhaniDasQubitChannel => f P.val)
+      ⟨Q.toCompletelyPositiveMap, fun Z => Q.trace_preserving Z⟩
+  · apply le_iInf
+    intro Q
+    exact iInf_le (fun P : QuantumChannel (Fin 2) (Fin 2) => f P.toCompletelyPositiveMap)
+      ⟨Q.val, Q.property⟩
+
+theorem wishpool_solution : wishpool_target_prop := by
+  unfold wishpool_target_prop
+  intro d hd U p hp hp'
+  unfold badhaniDasChannelMinEntropy badhaniDasStateMinEntropy
+  rw [badhaniDas_iInf_channel, badhaniDas_iInf_density]
+  have h := D5.S3.Quantum.Information.BadhaniDasNoisyUnitary.result
+  unfold D5.S3.Quantum.Information.BadhaniDasNoisyUnitary.claim at h
+  exact h d hd U p hp hp'
